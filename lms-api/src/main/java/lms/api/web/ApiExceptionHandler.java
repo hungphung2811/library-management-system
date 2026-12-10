@@ -45,11 +45,13 @@ public class ApiExceptionHandler {
                 .body(ErrorResponse.of("DEPENDENCY_UNAVAILABLE", "Dịch vụ nội bộ tạm thời không khả dụng"));
     }
 
-    /** File upload vượt giới hạn multipart (5 MB, ADR-0024). */
+    /** File upload vượt giới hạn multipart (5 MB, ADR-0024); /api/files dùng mã lỗi của context file. */
     @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
-    ResponseEntity<ErrorResponse> handleUploadTooLarge(org.springframework.web.multipart.MaxUploadSizeExceededException ex) {
+    ResponseEntity<ErrorResponse> handleUploadTooLarge(org.springframework.web.multipart.MaxUploadSizeExceededException ex,
+                                                       jakarta.servlet.http.HttpServletRequest request) {
+        String code = request.getRequestURI().startsWith("/api/files") ? "FILE_TOO_LARGE" : "IMPORT_FILE_TOO_LARGE";
         return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .body(ErrorResponse.of("IMPORT_FILE_TOO_LARGE", "File vượt quá 5 MB"));
+                .body(ErrorResponse.of(code, "File vượt quá 5 MB"));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

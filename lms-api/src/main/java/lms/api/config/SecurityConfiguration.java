@@ -36,7 +36,9 @@ public class SecurityConfiguration {
             AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/api/auth/external/providers"),
             AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/api/auth/external/*/start"),
             AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/api/auth/external/*/callback"),
-            AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/api/auth/external/exchange"));
+            AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/api/auth/external/exchange"),
+            // Link công khai của file lưu trong DB (thẻ <img> không gửi được token)
+            AntPathRequestMatcher.antMatcher(HttpMethod.GET, "/api/files/content/tenants/*/*"));
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
