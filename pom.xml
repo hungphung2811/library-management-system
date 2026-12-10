@@ -44,6 +44,7 @@
         <archunit.version>1.5.1</archunit.version>
         <commonmark.version>0.27.1</commonmark.version>
         <poi.version>5.4.1</poi.version>
+        <aws-sdk.version>2.31.78</aws-sdk.version>
     </properties>
 
     <dependencyManagement>
@@ -52,6 +53,14 @@
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
                 <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <!-- Cloudflare R2 (API tương thích S3) cho context file của system-service -->
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${aws-sdk.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

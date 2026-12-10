@@ -36,6 +36,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/internal/cms/public/pages",
                                 "/internal/cms/public/pages/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/internal/cms/public/contact-requests").permitAll()
+                        // Link công khai của file lưu trong DB (FileContentController, @PublicEndpoint)
+                        .requestMatchers(HttpMethod.GET, "/internal/files/content/tenants/*/*").permitAll()
                         // Chỉ xác thực ở đây; quyền theo endpoint (Controller/method) do PermissionInterceptor kiểm
                         .requestMatchers("/internal/**").authenticated()
                         .anyRequest().denyAll())

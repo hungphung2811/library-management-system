@@ -9,6 +9,11 @@ spring:
     default: dev
   lifecycle:
     timeout-per-shutdown-phase: 30s
+  servlet:
+    multipart:
+      # Upload file (context file): file tối đa 5 MB, cả request 6 MB (khớp lms-api và nginx)
+      max-file-size: 5MB
+      max-request-size: 6MB
   jpa:
     open-in-view: false
     hibernate:
@@ -103,6 +108,20 @@ lms:
     enabled: true
   # Context menu (ADR-0007). cache.enabled=false thì không dùng Redis (luôn đọc DB)
   system:
+    # Context file. storage: auto (R2 nếu đủ biến R2_*, không thì lưu trong system_db), r2, database
+    files:
+      max-size: 5MB
+      storage: ${LMS_FILES_STORAGE:auto}
+      database:
+        # Link công khai của file lưu trong DB (qua nginx -> lms-api -> system-service)
+        public-base-url: ${LMS_FILES_PUBLIC_BASE_URL:/api/files/content}
+      r2:
+        account-id: ${R2_ACCOUNT_ID:}
+        endpoint: ${R2_ENDPOINT:}
+        access-key-id: ${R2_ACCESS_KEY_ID:}
+        secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+        bucket: ${R2_BUCKET:}
+        public-base-url: ${R2_PUBLIC_BASE_URL:}
     menu:
       cache:
         enabled: true
