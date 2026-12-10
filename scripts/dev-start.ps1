@@ -29,8 +29,8 @@ $java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin\java.exe' } else { '
 if (-not $env:INTERNAL_API_KEY) { $env:INTERNAL_API_KEY = 'dev-internal-key' }
 # Dev/demo: tắt cache Redis của wrapper RequestCache (cache-common) để số liệu luôn mới; muốn thử cache thì đặt LMS_CACHE_ENABLED=true trước khi chạy.
 if (-not $env:LMS_CACHE_ENABLED) { $env:LMS_CACHE_ENABLED = 'false' }
-# Bật C1 + SerialGC cho khởi động nhanh hơn (dev, không dùng cho prod).
-$jvm = @('-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC', '-Xshare:auto')
+# Bật C1 + SerialGC cho khởi động nhanh hơn, giới hạn heap để đỡ RAM (dev, không dùng cho prod).
+$jvm = @('-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC', '-Xshare:auto', '-Xmx256m')
 # Biến môi trường cục bộ (bí mật như token SePay): đọc config\application.properties (KEY=VALUE mỗi dòng, '#' là chú thích; Spring Boot cũng tự nạp file này). File đã nằm trong .gitignore,
 # KHÔNG đưa token vào file được commit. Biến đã đặt sẵn trong shell được ưu tiên hơn file.
 $localEnv = Join-Path $root 'config\application.properties'
