@@ -23,7 +23,7 @@ class TenantDataArchitectureTest {
             .that().resideInAPackage("lms.sales.tenantdata..")
             .should().dependOnClassesThat().resideInAnyPackage("lms.sales.ordering..", "lms.sales.stock..",
                     "lms.sales.settings..", "lms.sales.contact..", "lms.sales.banner..", "lms.sales.invoicing..",
-                    "lms.sales.shift..", "lms.sales.reporting..");
+                    "lms.sales.reporting..");
 
     @ArchTest
     static final ArchRule contextKhacKhongBietTenantdata = noClasses()

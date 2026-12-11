@@ -98,7 +98,6 @@ class TenantDataExportIT {
                         + " values (" + T + ",30,5,50,10,50,5,100)",
                 "insert into invoice_settings(tenant_id,seller_legal_name,seller_tax_code,seller_address,template_code,"
                         + "series) values (" + T + ",'Cty \"Sách\", Việt','0123456789','1 Lê Lợi','1','C26T')",
-                "insert into cashier_shift_settings(tenant_id) values (" + T + ")",
                 "insert into sales_counters(tenant_id,name,last_value) values (" + T + ",'ORDER',5),(" + T
                         + ",'INVOICE:1:C26T:2026',1)",
                 "insert into stock_items(id,tenant_id,title_id,on_hand,reserved,selling_price,note) values ("
@@ -116,13 +115,8 @@ class TenantDataExportIT {
                 "insert into sales_order_lines(id,tenant_id,order_id,line_no,title_id,title_name,quantity,unit_price,"
                         + "amount,vat_amount,line_total) values (" + u(t, 12) + "," + T + "," + u(t, 10) + ",1,"
                         + u(t, 2) + ",'Sách A',1,100000,95000,5000,100000)",
-                "insert into cashier_shifts(id,tenant_id,shift_no,cashier_user_id,status,opened_at,opening_float,"
-                        + "client_request_id) values (" + u(t, 40) + "," + T + ",'CA1'," + u(t, 41) + ",'OPEN',now(),"
-                        + "500000," + u(t, 42) + ")",
-                "insert into cashier_shift_events(id,tenant_id,shift_id,type,occurred_at,snapshot) values (" + u(t, 43)
-                        + "," + T + "," + u(t, 40) + ",'OPENED',now(),'{\"float\":500000}')",
-                "insert into payment_records(id,tenant_id,order_id,shift_id,amount,method) values (" + u(t, 13) + ","
-                        + T + "," + u(t, 10) + "," + u(t, 40) + ",100000,'CASH')",
+                "insert into payment_records(id,tenant_id,order_id,amount,method) values (" + u(t, 13) + ","
+                        + T + "," + u(t, 10) + ",100000,'CASH')",
                 "insert into payment_intents(id,tenant_id,order_id,amount,reference,status,provider,qr_payload,"
                         + "expires_at) values (" + u(t, 14) + "," + T + "," + u(t, 10) + ",100000,'REF" + t
                         + "','PENDING','SEPAY','SECRET-QR-" + t + "',now())",

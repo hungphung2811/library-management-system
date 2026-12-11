@@ -31,11 +31,6 @@ import lms.sales.invoicing.application.InvoiceUseCases;
 import lms.sales.invoicing.infrastructure.demo.InvoicingDemoSeedStep;
 import lms.sales.ordering.application.PaymentIntentRepository;
 import lms.sales.ordering.infrastructure.demo.PaymentIntentDemoSeedStep;
-import lms.sales.shift.application.CashierShiftRepository;
-import lms.sales.shift.application.ShiftLedgerPort;
-import lms.sales.shift.application.ShiftSettingsPort;
-import lms.sales.shift.infrastructure.demo.ShiftDemoSeedStep;
-import org.springframework.jdbc.core.JdbcTemplate;
 import lms.sales.ordering.application.RefundRepository;
 import lms.sales.ordering.application.SalesOrderRepository;
 import lms.sales.ordering.application.SalesReturnRepository;
@@ -147,14 +142,6 @@ class SalesDemoSeedIT {
     InvoiceRepository invoiceRepository;
     @Autowired
     PaymentIntentRepository paymentIntents;
-    @Autowired
-    CashierShiftRepository shiftRepository;
-    @Autowired
-    ShiftSettingsPort shiftSettings;
-    @Autowired
-    ShiftLedgerPort shiftLedger;
-    @Autowired
-    JdbcTemplate jdbc;
 
     @BeforeEach
     void stubCatalog() {
@@ -167,7 +154,6 @@ class SalesDemoSeedIT {
                 new PaymentIntentDemoSeedStep(paymentIntents, tx),
                 new InvoicingDemoSeedStep(invoiceSettingsPort, invoiceSettings, invoiceUseCases,
                         invoiceRequestUseCases, invoiceRequests, invoiceRepository),
-                new ShiftDemoSeedStep(shiftRepository, shiftSettings, shiftLedger, jdbc, tx),
                 new BannerDemoSeedStep(banners, tx), new ContactDemoSeedStep(contacts, tx));
     }
 
@@ -287,16 +273,6 @@ class SalesDemoSeedIT {
         assertThat(count("select count(*) from invoices i join sales_orders o on o.id = i.order_id "
                 + "where i.status = 'ISSUED' and i.grand_total <> o.grand_total")).isZero();
 
-        assertThat(count("select count(*) from cashier_shifts")).isEqualTo(6);
-        assertThat(count("select count(*) from cashier_shifts where status = 'OPEN'")).isEqualTo(1);
-        assertThat(count("select count(*) from cashier_shifts where variance_status = 'PENDING_APPROVAL'")).isEqualTo(1);
-        assertThat(count("select count(*) from cashier_shifts where variance_status = 'APPROVED'")).isEqualTo(1);
-        assertThat(count("select count(*) from cashier_shift_events")).isEqualTo(6 + 5 + 1);
-        assertThat(count("select count(*) from cashier_shift_settings")).isEqualTo(1);
-        // tiền mặt dự kiến của ca đã đóng = tiền đầu ca + tiền mặt thu trong ca (không có hoàn nào gắn ca)
-        assertThat(count("select count(*) from cashier_shifts s where s.status = 'CLOSED' and s.expected_cash <> "
-                + "s.opening_float + coalesce((select sum(p.amount) from payment_records p where p.shift_id = s.id "
-                + "and p.method = 'CASH'), 0)")).isZero();
     }
 
     @Test

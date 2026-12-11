@@ -33,8 +33,6 @@ public final class SalesExportCatalog {
                     "seller_address:text", "seller_phone:text", "seller_email:text", "template_code:text",
                     "series:text", "auto_issue_on_completion:bool", "version:num", "updated_at:ts",
                     "updated_by:uuid").build(),
-            table("cashier_shift_settings", "tenant_id", "tenant_id:uuid", "require_open_shift_for_pos:bool",
-                    "variance_threshold:num", "version:num", "updated_at:ts", "updated_by:uuid").build(),
             table("sales_counters", "name", "tenant_id:uuid", "name:text", "last_value:num").build(),
             // Mặt hàng, tồn kho, nhập hàng
             table("stock_items", "id", "id:uuid", "tenant_id:uuid", "title_id:uuid", "work_id:uuid", "sku:text",
@@ -68,15 +66,15 @@ public final class SalesExportCatalog {
                     "title_id:uuid", "title_name:text", "isbn:text", "quantity:num", "unit_price:num",
                     "line_discount:num", "allocated_order_discount:num", "amount:num", "vat_amount:num",
                     "line_total:num").build(),
-            table("payment_records", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "shift_id:uuid", "amount:num",
+            table("payment_records", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "amount:num",
                     "method:text", "reference:text", "recorded_by:uuid", "recorded_at:ts").build(),
-            table("payment_intents", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "shift_id:uuid", "amount:num",
+            table("payment_intents", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "amount:num",
                     "reference:text", "status:text", "provider:text", "provider_txn_id:text", "transaction_ref:text",
                     "tendered_amount:num", "change_due:num", "expires_at:ts", "paid_at:ts", "created_at:ts",
                     "version:num")
                     .exclude("qr_payload", "nội dung mã QR thanh toán (dữ liệu của cổng thanh toán, ADR-0031 D2)")
                     .build(),
-            table("refunds", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "shift_id:uuid", "source:text",
+            table("refunds", "id", "id:uuid", "tenant_id:uuid", "order_id:uuid", "source:text",
                     "return_id:uuid", "amount:num", "status:text", "method:text", "reference:text", "created_at:ts",
                     "refunded_by:uuid", "refunded_at:ts", "version:num").build(),
             table("sales_returns", "id", "id:uuid", "tenant_id:uuid", "return_no:text", "order_id:uuid", "reason:text",
@@ -103,14 +101,6 @@ public final class SalesExportCatalog {
                     "buyer_company:text", "buyer_tax_code:text", "buyer_address:text", "buyer_email:text",
                     "source:text", "status:text", "requested_by:uuid", "created_at:ts", "updated_at:ts",
                     "pii_anonymized_at:ts", "version:num").build(),
-            // Ca thu ngân
-            table("cashier_shifts", "id", "id:uuid", "tenant_id:uuid", "shift_no:text", "cashier_user_id:uuid",
-                    "register_label:text", "status:text", "opened_at:ts", "opening_float:num", "closed_at:ts",
-                    "closed_by:uuid", "counted_cash:num", "expected_cash:num", "variance:num", "variance_reason:text",
-                    "variance_status:text", "approved_by:uuid", "approved_at:ts", "approval_note:text",
-                    "reopen_count:num", "client_request_id:uuid", "version:num").build(),
-            table("cashier_shift_events", "id", "id:uuid", "tenant_id:uuid", "shift_id:uuid", "type:text",
-                    "actor_id:uuid", "occurred_at:ts", "snapshot:json").build(),
             // Cửa hàng trực tuyến
             table("shop_contact_requests", "id", "id:uuid", "tenant_id:uuid", "customer_user_id:uuid", "topic:text",
                     "message:text", "contact_name:text", "contact_email:text", "contact_phone:text",

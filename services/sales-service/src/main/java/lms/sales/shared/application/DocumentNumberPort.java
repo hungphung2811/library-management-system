@@ -9,9 +9,6 @@ public interface DocumentNumberPort {
     String RECEIPT = "RECEIPT";
     String RETURN = "RETURN";
 
-    /** Số ca thu ngân (ADR-0030), hiển thị {@code CA-000001}. */
-    String SHIFT = "SHIFT";
-
     String next(UUID tenantId, String sequence);
 
     /**

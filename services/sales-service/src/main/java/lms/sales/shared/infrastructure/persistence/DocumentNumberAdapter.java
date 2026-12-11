@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 class DocumentNumberAdapter implements DocumentNumberPort {
 
-    private static final Map<String, String> PREFIX = Map.of(ORDER, "DH", RECEIPT, "PN", RETURN, "TH", SHIFT, "CA");
+    private static final Map<String, String> PREFIX = Map.of(ORDER, "DH", RECEIPT, "PN", RETURN, "TH");
 
     @PersistenceContext
     private EntityManager em;

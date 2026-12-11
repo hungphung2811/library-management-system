@@ -23,7 +23,7 @@ class SalesExportCatalogTest {
             assertThat(t.columns().stream().map(ExportColumn::name)).contains("tenant_id");
         }
         assertThat(names).contains("invoices", "invoice_lines", "invoice_requests", "invoice_settings",
-                "cashier_shifts", "cashier_shift_events", "cashier_shift_settings", "sales_orders", "payment_records",
+                "sales_orders", "payment_records",
                 "refunds", "sales_returns", "stock_ledger", "goods_receipts", "suppliers", "sales_counters");
     }
 

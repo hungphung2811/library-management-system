@@ -65,10 +65,5 @@ public interface SalesAuditPort {
         String INVOICE_REQUEST_SAVED = "INVOICE_REQUEST_SAVED";
         String INVOICE_SETTINGS_CHANGED = "INVOICE_SETTINGS_CHANGED";
         // ADR-0030 gói B: ca thu ngân
-        String SHIFT_OPENED = "SHIFT_OPENED";
-        String SHIFT_CLOSED = "SHIFT_CLOSED";
-        String SHIFT_REOPENED = "SHIFT_REOPENED";
-        String SHIFT_VARIANCE_APPROVED = "SHIFT_VARIANCE_APPROVED";
-        String SHIFT_SETTINGS_CHANGED = "SHIFT_SETTINGS_CHANGED";
     }
 }

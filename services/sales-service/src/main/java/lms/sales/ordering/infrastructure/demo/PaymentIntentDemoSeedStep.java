@@ -119,14 +119,14 @@ public class PaymentIntentDemoSeedStep implements DemoSeedStep {
         if (o.status() == DemoPlan.OrderStatus.PENDING_CONFIRMATION) {
             return PaymentIntent.restore(new PaymentIntent.Snapshot(id, tenantId, o.id(), amount, reference,
                     PaymentIntentStatus.PENDING, PaymentIntent.PROVIDER_SIMULATED, null, "DEMO-QR:" + reference,
-                    now.plus(Duration.ofDays(30)), null, created, 0, null, null, null, null));
+                    now.plus(Duration.ofDays(30)), null, created, 0, null, null, null));
         }
         if (o.status() == DemoPlan.OrderStatus.CANCELLED) {
             PaymentIntentStatus status = o.index() % 2 == 0 ? PaymentIntentStatus.EXPIRED
                     : PaymentIntentStatus.CANCELLED;
             return PaymentIntent.restore(new PaymentIntent.Snapshot(id, tenantId, o.id(), amount, reference, status,
                     PaymentIntent.PROVIDER_SEPAY, null, "DEMO-QR:" + reference, expiresAt, null, created, 0, null,
-                    null, null, null));
+                    null, null));
         }
         return null;
     }
@@ -137,6 +137,6 @@ public class PaymentIntentDemoSeedStep implements DemoSeedStep {
                                       String transactionRef) {
         return PaymentIntent.restore(new PaymentIntent.Snapshot(id, tenantId, o.id(), amount, reference,
                 PaymentIntentStatus.PAID, provider, providerTxnId, qrPayload, expiresAt, paidAt, createdAt, 0,
-                tendered, change, transactionRef, null));
+                tendered, change, transactionRef));
     }
 }

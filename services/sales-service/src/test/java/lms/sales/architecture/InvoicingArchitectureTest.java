@@ -21,7 +21,7 @@ class InvoicingArchitectureTest {
             .that().resideInAPackage("lms.sales.invoicing..")
             .should().dependOnClassesThat().resideInAnyPackage(
                     "lms.sales.ordering..", "lms.sales.stock..", "lms.sales.settings..", "lms.sales.contact..",
-                    "lms.sales.banner..", "lms.sales.reporting..", "lms.sales.shift..")
+                    "lms.sales.banner..", "lms.sales.reporting..")
             .allowEmptyShould(true);
 
     @ArchTest
