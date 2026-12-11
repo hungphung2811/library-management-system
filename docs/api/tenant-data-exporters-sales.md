@@ -34,11 +34,10 @@ Khóa phân trang ở cột `id` trừ khi ghi khác. Tất cả có cột `tena
 
 | Nhóm | Bảng (`<bảng>.csv`) |
 |---|---|
-| Cấu hình | `sales_settings` (khóa `tenant_id`), `order_abuse_policies` (khóa `tenant_id`), `invoice_settings` (khóa `tenant_id`), `cashier_shift_settings` (khóa `tenant_id`), `sales_counters` (khóa `name`) |
+| Cấu hình | `sales_settings` (khóa `tenant_id`), `order_abuse_policies` (khóa `tenant_id`), `invoice_settings` (khóa `tenant_id`), `sales_counters` (khóa `name`) |
 | Mặt hàng, tồn kho, nhập hàng | `stock_items`, `stock_ledger`, `suppliers`, `goods_receipts`, `goods_receipt_lines` |
 | Đơn, thanh toán, hoàn, trả | `sales_orders`, `sales_order_lines`, `payment_records`, `payment_intents`, `refunds`, `sales_returns`, `sales_return_lines` |
 | Hóa đơn VAT | `invoices`, `invoice_lines`, `invoice_requests` |
-| Ca thu ngân | `cashier_shifts`, `cashier_shift_events` |
 | Cửa hàng trực tuyến | `shop_contact_requests`, `storefront_banners` |
 | Nhật ký | `sales_audit_log` (không chứa PII) |
 

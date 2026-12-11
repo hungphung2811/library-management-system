@@ -3,6 +3,9 @@
 - Trạng thái: Đề xuất (chưa cài đặt). Người dùng đã chốt hướng sản phẩm: ưu tiên nhà sách thật; ra mắt khi chưa có 2FA và
   chưa có Outbox (Kafka vẫn best-effort theo ADR-0001); thông báo đi theo sự kiện, một provider đầu tiên là EMAIL, kênh
   khác (SMS, push, Zalo) thêm sau bằng cách thêm provider.
+- Cập nhật 11/12/2026: đã bỏ gói B (chốt ca thu ngân) theo yêu cầu người dùng. Code, API, màn admin, khóa quyền
+  `CashierShift*` (identity V43) và bảng ca (sales V19 xóa `cashier_shifts`, `cashier_shift_events`,
+  `cashier_shift_settings` và cột `shift_id`) đều đã gỡ; phần gói B bên dưới chỉ còn giá trị lịch sử.
 - Ngày: 19/11/2026
 - Liên quan: ADR-0001 (Kafka best-effort, chưa Outbox), ADR-0003 (khóa `Controller/method`), ADR-0004 (migration tập
   trung), ADR-0006 (RLS fail-closed), ADR-0009 (module theo tenant), ADR-0010 (sales: tiền, thuế, audit cùng transaction,
